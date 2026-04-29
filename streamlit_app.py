@@ -87,8 +87,11 @@ filtered_df = full_df[
     (full_df["date"] <= end_dt)
 ]
 
+# 如果没有选择任何天气类型，则显示空数据
 if selected_weather:
     filtered_df = filtered_df[filtered_df["weather"].isin(selected_weather)]
+else:
+    filtered_df = filtered_df.head(0)  # 创建空 DataFrame
 
 selected_metrics = []
 for category in selected_metric_categories:
