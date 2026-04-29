@@ -197,7 +197,7 @@ else:
                     width="content",
                 )
         
-        if not filtered_df["weather"].empty:
+        if not filtered_df.empty:
             cols = st.columns(2, gap="medium", width=300)
             
             weather_counts = filtered_df["weather"].value_counts()
@@ -260,7 +260,6 @@ if not viz_df.empty:
                     alt.Y("temp_max").title("Temperature Range (°C)"),
                     alt.Y2("temp_min"),
                     alt.Color("date:N", timeUnit="year").title("Year"),
-                    alt.XOffset("date:N", timeUnit="year"),
                 )
                 .configure_legend(orient="bottom")
             )
